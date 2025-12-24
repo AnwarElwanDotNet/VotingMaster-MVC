@@ -1,0 +1,111 @@
+@{
+    Layout = "_FormLayout";
+}
+@model List<VoteModel>
+
+<head>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="~/Forms/assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="~/Forms/assets/vendors/css/vendor.bundle.base.css">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <link rel="stylesheet" href="~/Forms/assets/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <!-- endinject -->
+    <!-- Layout styles -->
+    <link rel="stylesheet" href="~/Forms/assets/css/demo_3/style.css">
+    <!-- End layout styles -->
+    <link rel="shortcut icon" href="~/Forms/assets/images/favicon.png" />
+</head>
+
+<div class="card">
+    <div class="card-body">
+        <a asp-area="Admin" asp-controller="Vote" asp-action="Edit" class="btn btn-primary">New Vote</a>
+        <h4 class="card-title">Data table</h4>
+        <div class="row">
+            <div class="col-12">
+                <div id="order-listing_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+                    <div class="row">
+
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table id="order-listing" class="table dataTable no-footer"
+                                    aria-describedby="order-listing_info">
+                                    <thead>
+                                        <tr>
+                                            <th class="sorting sorting_asc" tabindex="0" aria-controls="order-listing"
+                                                rowspan="1" colspan="1" aria-sort="ascending"
+                                                aria-label="Order #: activate to sort column descending"
+                                                style="width: 80.7px;">Voting Name</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Purchased On: activate to sort column ascending"
+                                                style="width: 131.2px;">Description</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Customer: activate to sort column ascending"
+                                                style="width: 96.125px;">Start Date</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Ship to: activate to sort column ascending"
+                                                style="width: 73.6px;">End Date</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Base Price: activate to sort column ascending"
+                                                style="width: 101.5px;" class="text-success">Edit</th>
+                                            <th class="sorting" tabindex="0" aria-controls="order-listing" rowspan="1"
+                                                colspan="1" aria-label="Edit Price: activate to sort column ascending"
+                                                style="width: 149.075px;" class="text-danger">Delete</th>
+
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @foreach (var vote in @Model)
+                                        {
+
+                                            <tr class="odd">
+                                                <td class="sorting_1">@vote.Name</td>
+                                                <td>@vote.Description</td>
+                                                <td>@vote.StartDate</td>
+                                                <td>@vote.EndDate</td>
+                                                <td>
+                                                    <a class="btn btn-success"
+                                                    asp-controller="Vote" asp-action="Edit"
+                                                    asp-area="Admin"
+                                                    asp-route-id="@vote.Id">Edit</a>
+                                                    </td>
+                                                <td>
+                                                    <a class="btn btn-danger"
+                                                    asp-controller="Vote" asp-action="Delete"
+                                                    asp-area="Admin"
+                                                    asp-route-id="@vote.Id">Delete</a>
+                                                    </td>
+
+                                            </tr>
+                                        }
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-5">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@section Scripts
+{
+        <script src="~/Forms/assets/vendors/js/vendor.bundle.base.js"></script>
+        <!-- Plugin js for this page -->
+        <script src="~/Forms/assets/vendors/datatables.net/jquery.dataTables.js"></script>
+        <script src="~/Forms/assets/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+        <!-- End plugin js for this page -->
+        <!-- Custom js for this page -->
+        <script src="~/Forms/assets/js/data-table.js"></script>
+        <!-- End custom js for this page -->
+}

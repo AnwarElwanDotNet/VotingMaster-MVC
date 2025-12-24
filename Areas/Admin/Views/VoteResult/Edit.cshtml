@@ -1,0 +1,81 @@
+@{
+    Layout = "_FormLayout";
+}
+@model VoteResultModel
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Add New Cast Vote</h4>
+        <form asp-area="Admin" asp-action="Save" asp-controller="VoteResult" method="post" class="forms-sample">
+            <input type="hidden" asp-for="Id">
+            <div class="form-group">
+                <label>Name</label>
+                <input asp-for="Name" class="form-control" placeholder="Enter Your Name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input asp-for="Age" class="form-control" placeholder="Enter Your Age" />
+                <span asp-validation-for="Age" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Job Name</label>
+                <select asp-for="JobId" class="form-control form-control-lg">
+                    <option value="0">اختر الوظيفة...</option>
+                    @foreach (var j in ViewBag.listJobs)
+                    {
+                        <option value="@j.Id">@j.JobName</option>
+                    }
+                </select>
+                <span asp-validation-for="JobId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Experience Level</label>
+                <select asp-for="ExperienceLevelId" class="form-control form-control-lg">
+                    <option value="0">اختر الخبرة العملية...</option>
+                    @foreach (var e in ViewBag.listExperienceLevel)
+                    {
+                        <option value="@e.Id">@e.ExperienceName</option>
+                    }
+                </select>
+                <span asp-validation-for="ExperienceLevelId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Country Name</label>
+                <select asp-for="CountryId" class="form-control form-control-lg">
+                    <option value="0">اختر المدينة...</option>
+                    @foreach (var c in ViewBag.listCountry)
+                    {
+                        <option value="@c.Id">@c.CountryName</option>
+                    }
+                </select>
+                <span asp-validation-for="CountryId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Vote Option</label>
+                <select asp-for="VoteOptionId" class="form-control form-control-lg">
+                    <option value="0">اختر نوع التصويت...</option>
+                    @foreach (var v in ViewBag.listVoteOption)
+                    {
+                        <option value="@v.Id">@v.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="VoteOptionId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea asp-for="Notes" class="form-control" placeholder="Enter Notes"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-gradient-primary me-2">Submit</button>
+            <button type="button" class="btn btn-light" onclick="window.location='@Url.Action("Index","Vote")'">Cancel</button>
+        </form>
+    </div>
+</div>

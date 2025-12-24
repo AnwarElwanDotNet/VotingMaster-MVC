@@ -1,0 +1,49 @@
+@{
+    Layout = "_FormLayout";
+}
+@model List<ExperienceLevelModel>
+
+
+<div class="card">
+    <div class="card-body">
+        <a asp-area="Admin" asp-controller="Experience" asp-action="Edit" class="btn btn-primary mb-5">New
+            Experience</a>
+
+        <h4 class="card-title">Add new Experience</h4>
+        </p>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Experience Name</th>
+                    <th class="text-success">Edit</th>
+                    <th class="text-danger">Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var E in @Model)
+                {
+                    <tr>
+                        <td>@E.ExperienceName</td>
+                        <td><a class="btn btn-success" asp-controller="Experience" asp-action="Edit" asp-area="Admin"
+                                asp-route-id="@E.Id">Edit</a></td>
+                        <td><a class="btn btn-danger"
+                        asp-controller="Experience" asp-action="Delete" asp-area="Admin"
+                                asp-route-id="@E.Id">Delete</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/Forms/assets/vendors/js/vendor.bundle.base.js"></script>
+    <!-- Plugin js for this page -->
+    <script src="~/Forms/assets/vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="~/Forms/assets/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- Custom js for this page -->
+    <script src="~/Forms/assets/js/data-table.js"></script>
+    <!-- End custom js for this page -->
+}

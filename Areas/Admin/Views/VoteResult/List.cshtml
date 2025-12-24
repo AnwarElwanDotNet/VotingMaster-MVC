@@ -1,0 +1,88 @@
+@{
+    Layout = "_FormLayout";
+}
+@model List<VoteResultModel>
+
+<div class="card">
+    <div class="card-body">
+
+        <a asp-area="Admin"
+           asp-controller="VoteResult"
+           asp-action="Edit"
+           class="btn btn-primary mb-4">
+            New Cast Vote
+        </a>
+
+        <h4 class="card-title">Vote Results</h4>
+
+        <div class="table-responsive">
+            <table id="order-listing" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Job</th>
+                        <th>Experience</th>
+                        <th>Age</th>
+                        <th>Country</th>
+                        <th>Vote Option</th>
+                        <th>Notes</th>
+                        <th>Vote Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var vr in Model)
+                    {
+                        <tr>
+                            <td>@vr.Name</td>
+                            <td>@vr.TbJob?.JobName</td>
+                            <td>@vr.TbExperienceLevel?.ExperienceName</td>
+                            <td>@vr.Age</td>
+                            <td>@vr.TbCountry?.CountryName</td>
+                            <td>@vr.TbVoteOption?.Name</td>
+                            <td>@vr.Notes</td>
+                            <td>@vr.VoteDate.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                <a asp-area="Admin"
+                                   asp-controller="VoteResult"
+                                   asp-action="Edit"
+                                   asp-route-id="@vr.Id"
+                                   class="btn btn-success btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-area="Admin"
+                                   asp-controller="VoteResult"
+                                   asp-action="Delete"
+                                   asp-route-id="@vr.Id"
+                                   class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts
+{
+    <script src="~/Forms/assets/vendors/js/vendor.bundle.base.js"></script>
+    <!-- Plugin js for this page -->
+    <script src="~/Forms/assets/vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="~/Forms/assets/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- Custom js for this page -->
+    <script src="~/Forms/assets/js/data-table.js"></script>
+    <!-- End custom js for this page -->
+     <script>
+        $(document).ready(function () {
+            $('#order-listing').DataTable();
+        });
+    </script>
+}
